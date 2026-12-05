@@ -65,7 +65,7 @@ def pair(tmp_path):
     (private / "src" / "app.py").write_text("print('hello')\n")
     (private / "README.md").write_text("# The private one\n")
     (private / "CLAUDE.md").write_text("guidance\n")
-    git("init", "-q", "-b", "master", cwd=private)
+    git("init", "-q", "-b", "main", cwd=private)
     git("add", "-A", cwd=private)
     git("commit", "-qm", "everything", cwd=private)
 
@@ -195,9 +195,9 @@ def landed(pair, tmp_path):
     git("config", "core.hooksPath", "tools/hooks", cwd=private)
 
     origin = tmp_path / "origin.git"
-    git("init", "-q", "--bare", "-b", "master", str(origin), cwd=tmp_path)
+    git("init", "-q", "--bare", "-b", "main", str(origin), cwd=tmp_path)
     git("remote", "add", "origin", str(origin), cwd=private)
-    git("push", "-q", "-u", "origin", "master", cwd=private)
+    git("push", "-q", "-u", "origin", "main", cwd=private)
     elsewhere = tmp_path / "elsewhere"
     git("clone", "-q", str(origin), str(elsewhere), cwd=tmp_path)
     return private, remote, mirror, elsewhere
@@ -222,7 +222,7 @@ def test_a_pull_into_another_branch_is_not_published(landed):
     private, remote, mirror, elsewhere = landed
     git("checkout", "-qb", "feature/elsewhere", cwd=private)
     land(elsewhere)
-    result = pull(private, remote, mirror, "origin", "master")
+    result = pull(private, remote, mirror, "origin", "main")
     assert result.returncode == 0, result.stderr
     assert not mirror.exists()
 
@@ -235,7 +235,7 @@ def test_a_local_merge_not_yet_pushed_is_not_published(landed):
     git("checkout", "-qb", "feature/local", cwd=private)
     (private / "src" / "app.py").write_text("print('local')\n")
     git("commit", "-qam", "local only", cwd=private)
-    git("checkout", "-q", "master", cwd=private)
+    git("checkout", "-q", "main", cwd=private)
     result = subprocess.run(["git", "merge", "-q", "--ff-only", "feature/local"],
                             cwd=private, capture_output=True, text=True,
                             env={**os.environ, **GIT_ENV,

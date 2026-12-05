@@ -4,14 +4,13 @@
 # This file is published to the public mirror, which has no `data/` — the
 # suite passes without it, and `tests/test_structure.py` keeps it that way
 # by refusing any network import outside `sources/fetch.py`. So the same
-# workflow serves both repositories, which is why both default branch names
-# appear below: `master` here, `main` in the mirror.
+# workflow serves both repositories, whose default branch is `main` in each.
 
 name: tests
 
 on:
   push:
-    branches: [master, main]
+    branches: [main]
   pull_request:
 
 permissions:
@@ -28,7 +27,7 @@ jobs:
         with:
           # Don't leave the job's token in .git/config for later steps.
           persist-credentials: false
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
         with:
           enable-cache: true
       - run: uv sync --dev
