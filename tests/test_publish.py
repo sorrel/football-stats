@@ -153,6 +153,7 @@ def test_a_dirty_mirror_is_refused_rather_than_overwritten(pair):
     assert "uncommitted changes" in result.stderr
 
 
+@pytest.mark.slow
 def test_status_and_dry_run_leave_the_mirror_untouched(pair):
     private, remote, mirror = pair
     assert publish(*pair).returncode == 0
@@ -209,6 +210,7 @@ def land(elsewhere, text="print('landed')\n"):
     git("push", "-q", cwd=elsewhere)
 
 
+@pytest.mark.slow
 def test_pulling_a_landed_change_publishes_it(landed):
     private, remote, mirror, elsewhere = landed
     land(elsewhere)
