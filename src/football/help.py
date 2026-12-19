@@ -13,6 +13,7 @@ from dataclasses import dataclass
 import click
 
 from .present import display_width
+from .spacing import spaced_output
 
 
 @dataclass(frozen=True)
@@ -120,6 +121,11 @@ class ColouredGroup(click.Group):
     every command it registers `ColouredCommand` for its own `--help`."""
 
     command_class = ColouredCommand
+
+    def main(self, *args, **kwargs):
+        """Run the command with a blank line before and after its output (see spacing.py)."""
+        with spaced_output():
+            return super().main(*args, **kwargs)
 
     def format_help(self, ctx: click.Context, formatter: click.HelpFormatter) -> None:
         click.echo(

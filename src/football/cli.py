@@ -10,7 +10,6 @@ from __future__ import annotations
 import json
 import re
 import sqlite3
-import sys
 from pathlib import Path
 
 import click
@@ -164,14 +163,6 @@ cli_import.register(cli, cli_stats.resolve_club)
 
 
 def main() -> None:
-    """Entry point: run the CLI, then leave a blank line behind it.
-
-    The trailing line is a reading aid at the prompt only — it is skipped
-    when the output is piped or redirected, so nothing downstream has to
-    cope with a stray newline.
-    """
-    try:
-        cli.main()
-    finally:
-        if sys.stdout.isatty():
-            click.echo()
+    """Entry point. The group puts a blank line before and after the output,
+    at the prompt only: see spacing.py."""
+    cli.main()
